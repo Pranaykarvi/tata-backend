@@ -1,0 +1,10 @@
+pyproject.toml
+tata_backend/__init__.py
+tata_backend/geometry.py
+tata_backend/network.py
+tata_backend.egg-info/PKG-INFO
+tata_backend.egg-info/SOURCES.txt
+tata_backend.egg-info/dependency_links.txt
+tata_backend.egg-info/requires.txt
+tata_backend.egg-info/top_level.txt
+tests/test_geometry.py

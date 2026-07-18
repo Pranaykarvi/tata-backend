@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: tata_backend
+Version: 0.1.0
+Summary: TATA iRA Intelligence Network — edge-to-consensus routing engine
+Requires-Python: >=3.11
+Requires-Dist: fastapi==0.111.0
+Requires-Dist: uvicorn[standard]==0.30.1
+Provides-Extra: dev
+Requires-Dist: pytest==8.2.0; extra == "dev"
