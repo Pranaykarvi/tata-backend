@@ -93,9 +93,13 @@ class Hub:
         while True:
             interval = max(_MIN_INTERVAL, min(_MAX_INTERVAL, self.sim.speed_interval))
             await asyncio.sleep(interval)
-            if self.sim.running and self.clients:
-                async with self.lock:
-                    self.sim.step()
+            if not self.sim.running:
+                continue
+            # Always step when running so HTTP /api/snapshot stays live even
+            # if WebSocket clients cannot connect (proxy / free-tier quirks).
+            async with self.lock:
+                self.sim.step()
+            if self.clients:
                 await self.broadcast_snapshot()
 
 
@@ -146,6 +150,12 @@ async def get_network() -> dict[str, Any]:
 async def get_health() -> dict[str, Any]:
     """Liveness plus the current tick and client count."""
     return {"status": "ok", "tick": hub.sim.tick, "clients": len(hub.clients)}
+
+
+@app.get("/api/snapshot")
+async def get_snapshot() -> dict[str, Any]:
+    """HTTP fallback when WebSocket is blocked (e.g. some proxies)."""
+    return hub.sim.snapshot()
 
 
 @app.websocket("/ws")
