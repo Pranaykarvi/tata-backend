@@ -1,0 +1,15 @@
+# Render Blueprint — deploy this repo as a Web Service
+services:
+  - type: web
+    name: tata-ira-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && pip install -e .
+    startCommand: uvicorn tata_backend.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: CORS_ORIGINS
+        # Set after Vercel deploy, e.g. https://tata-frontend.vercel.app
+        sync: false
